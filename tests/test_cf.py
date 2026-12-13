@@ -2,10 +2,10 @@ import numpy as np
 import pytest
 from scipy import sparse
 
-from paperrec.data import Paper
-from paperrec.models.item_knn import ItemKNNRecommender
-from paperrec.models.wmf import WMFRecommender
-from paperrec.splits import make_folds
+from paperrec.datasets import Paper
+from paperrec.datasets.splits import make_folds
+from paperrec.models.collaborative_filtering.item_knn import ItemKNNRecommender
+from paperrec.models.collaborative_filtering.wmf import WMFRecommender
 
 
 @pytest.fixture(scope="module")

@@ -1,11 +1,13 @@
-"""Shared training interface and deterministic ranking for future models."""
+"""
+Shared training interface and deterministic ranking for future models.
+"""
 
 from abc import ABC, abstractmethod
 
 import numpy as np
 
-from ..data import Paper
-from ..splits import Split
+from ..datasets import Paper
+from ..datasets.splits import Split
 
 
 class Recommender(ABC):
@@ -38,20 +40,28 @@ class Recommender(ABC):
         return self
 
     def training_mask(self, users):
-        """Return allowed training pairs for a batch of user indices."""
+        """
+        Return allowed training pairs for a batch of user indices.
+        """
         return self._training_mask(users)
 
     def get_config(self):
-        """JSON-serializable model settings recorded by the experiment runner."""
+        """
+        JSON-serializable model settings recorded by the experiment runner.
+        """
         return {"seed": self.seed}
 
     @abstractmethod
     def _fit(self):
-        """Learn from the training inputs set by fit()."""
+        """
+        Learn from the training inputs set by fit().
+        """
 
     @abstractmethod
     def score(self, profile, user_index=None):
-        """Return a one-dimensional array of finite scores for every paper."""
+        """
+        Return a one-dimensional array of finite scores for every paper.
+        """
 
     def _item_ids(self, values):
         ids = np.asarray(values)
@@ -62,7 +72,7 @@ class Recommender(ABC):
         return np.unique(ids.astype(np.int64))
 
     def recommend(self, profile, k=10, user_index=None, candidates=None, exclude=()):
-        """Rank candidates, excluding observed papers; break score ties by seed."""
+        # Rank candidates, excluding observed papers; break score ties by seed.
         if not self._fitted:
             raise RuntimeError("Call fit() before recommend()")
         if isinstance(k, (bool, np.bool_)) or not isinstance(k, (int, np.integer)) or k < 1:

@@ -2,13 +2,13 @@ import numpy as np
 import pytest
 from scipy import sparse
 
-from paperrec.data import Paper
-from paperrec.models.node2vec import (
+from paperrec.datasets import Paper
+from paperrec.datasets.splits import Split
+from paperrec.models.Graph.Node2Vec import (
     NO_EMBEDDING_SCORE,
     Node2VecRecommender,
     node2vec_walks,
 )
-from paperrec.splits import Split
 
 
 def symmetric(edges, n_nodes):

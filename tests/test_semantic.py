@@ -4,11 +4,11 @@ import numpy as np
 import pytest
 from scipy import sparse
 
-from paperrec.data import Paper
-from paperrec.models.lda import LDARecommender
-from paperrec.models.lsi import LSIRecommender
-from paperrec.models.specter2 import SPECTER2Recommender, encode_arxiv_paper
-from paperrec.splits import Split
+from paperrec.datasets import Paper
+from paperrec.datasets.splits import Split
+from paperrec.models.Semantic.lda import LDARecommender
+from paperrec.models.Semantic.lsi import LSIRecommender
+from paperrec.models.Semantic.specter2 import SPECTER2Recommender
 
 
 @pytest.fixture

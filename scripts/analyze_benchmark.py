@@ -16,11 +16,11 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from paperrec.analyze_degree import BUCKETS, degree_buckets
+from paperrec.analysis.analyze_degree import BUCKETS, degree_buckets
 from paperrec.benchmark import KS, MODELS, WARM_ONLY
-from paperrec.data import load_citeulike_a
-from paperrec.graph import citation_inference_graph
-from paperrec.splits import load_folds
+from paperrec.datasets import load_citeulike_a
+from paperrec.datasets.splits import load_folds
+from paperrec.models.Graph.graph import citation_inference_graph
 
 RESULTS, GENERATED = ROOT / "results" / "benchmark", ROOT / "report" / "generated"
 GRAPH, PLAIN, NONE = "gcn-bce-add", "gcn-bce", "nograph-bce"

@@ -2,19 +2,19 @@ import numpy as np
 import pytest
 from scipy import sparse
 
-from paperrec.analyze_degree import degree_breakdown, degree_buckets
-from paperrec.data import Paper
-from paperrec.graph import (
+from paperrec.analysis.analyze_degree import degree_breakdown, degree_buckets
+from paperrec.datasets import Paper
+from paperrec.datasets.splits import Split
+from paperrec.models.Graph.graph import (
     citation_inference_graph,
     citation_training_graph,
     normalized_message_matrix,
 )
-from paperrec.specter import DIMENSIONS, specter2_features
-from paperrec.splits import Split
+from paperrec.models.Semantic.specter import DIMENSIONS, specter2_features
 
 torch = pytest.importorskip("torch")
 
-from paperrec.models.gcn import (
+from paperrec.models.Graph.GCN import (
     GCN,
     SimplifiedPRSGCNRecommender,
     Specter2Recommender,

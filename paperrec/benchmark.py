@@ -15,9 +15,9 @@ from time import perf_counter
 
 import numpy as np
 
-from .data import load_citeulike_a
-from .evaluation import evaluate
-from .splits import load_folds, load_split
+from .datasets import load_citeulike_a
+from .datasets.splits import load_folds, load_split
+from .evaluations import evaluate
 
 KS = (5, 10, 20, 50)
 TOP = 20
@@ -69,11 +69,11 @@ def make_factory(name, scenario, dataset, features_dir, settings):
 
         return lambda: LDARecommender(n_topics=150)
     if name == "item-knn":
-        from .models.item_knn import ItemKNNRecommender
+        from .models.collaborative_filtering.item_knn import ItemKNNRecommender
 
         return lambda: ItemKNNRecommender(**settings)
     if name in ("wmf", "wmf-unmasked"):
-        from .models.wmf import WMFRecommender
+        from .models.collaborative_filtering.wmf import WMFRecommender
 
         return lambda: WMFRecommender(masked=name == "wmf", **settings)
     if name == "specter2-base":
@@ -91,8 +91,8 @@ def make_factory(name, scenario, dataset, features_dir, settings):
             dataset.citations, graph=graph, p=p, q=q, cache_root=features_dir / "node2vec"
         )
 
-    from .models.gcn import SimplifiedPRSGCNRecommender, Specter2Recommender
-    from .specter import specter2_features
+    from .models.Graph.GCN import SimplifiedPRSGCNRecommender, Specter2Recommender
+    from .models.Semantic.specter import specter2_features
 
     features = specter2_features(dataset.papers, cache_root=features_dir / "specter2")
     if name == "specter2-adapter":

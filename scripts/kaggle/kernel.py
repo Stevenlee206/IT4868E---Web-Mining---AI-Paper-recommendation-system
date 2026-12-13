@@ -57,11 +57,11 @@ def main():
     if GROUP == "encode":
         codes.append(sh("gpu-info", "nvidia-smi"))
         codes.append(
-            sh("encode-adapter", sys.executable, "-m", "paperrec.specter",
+            sh("encode-adapter", sys.executable, "-m", "paperrec.models.Semantic.specter",
                "--cache-root", str(FEATURES / "specter2"), "--batch-size", "32")
         )  # fmt: skip
         codes.append(
-            sh("encode-base", sys.executable, "-m", "paperrec.extract_embeddings",
+            sh("encode-base", sys.executable, "-m", "paperrec.export.extract_embeddings",
                "--models", "specter2", "--output-dir", str(FEATURES / "base"))
         )  # fmt: skip
         shutil.move(FEATURES / "base" / "specter2_embeddings.npy", FEATURES / "specter2_base.npy")
@@ -75,7 +75,7 @@ def main():
 
     if GROUP == "demo":
         codes.append(
-            sh("export-demo", sys.executable, "-m", "paperrec.export_demo",
+            sh("export-demo", sys.executable, "-m", "paperrec.export.export_demo",
                "--features", str(FEATURES), "--output", str(WORK))
         )  # fmt: skip
 

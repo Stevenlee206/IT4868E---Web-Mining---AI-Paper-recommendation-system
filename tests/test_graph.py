@@ -2,8 +2,9 @@ import numpy as np
 import pytest
 from scipy import sparse
 
-from paperrec.data import load_citations, load_citeulike_a
-from paperrec.graph import (
+from paperrec.datasets import load_citations, load_citeulike_a
+from paperrec.datasets.splits import Split
+from paperrec.models.Graph.graph import (
     bipartite_graph,
     citation_inference_graph,
     citation_training_graph,
@@ -14,7 +15,6 @@ from paperrec.graph import (
     validate_bipartite_graph,
     validate_citation_graphs,
 )
-from paperrec.splits import Split
 
 # Papers 0-2 train, 3-4 validation, 5-6 test.
 TRAIN_ITEMS, VAL_ITEMS, TEST_ITEMS = [0, 1, 2], [3, 4], [5, 6]
