@@ -8,6 +8,7 @@ __pycache__/
 results/*
 !results/tuning_summary.md
 !results/error_analysis.md
+!results/benchmark/
 .cache/
 tests/*
 !tests/test_lexical.py
@@ -34,3 +35,13 @@ Config.md
 
 # Ablation report and figures
 !results/ablations/
+
+# LaTeX build files
+report/**/*.aux
+report/**/*.log
+report/**/*.out
+report/**/*.fls
+report/**/*.fdb_latexmk
+report/**/*.nav
+report/**/*.snm
+report/**/*.toc
