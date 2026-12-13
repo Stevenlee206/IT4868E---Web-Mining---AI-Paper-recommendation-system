@@ -16,6 +16,7 @@ tests/*
 !tests/test_gcn.py
 !tests/test_semantic.py
 !tests/test_cf.py
+!tests/test_ablations.py
 
 # Heavy embeddings and model checkpoints
 *.npy
@@ -27,3 +28,9 @@ L08-RecommendationSystems.pdf
 
 # Reproducible lexical and semantic features generated locally
 artifacts/features/
+
+# Local credentials
+Config.md
+
+# Ablation report and figures
+!results/ablations/
